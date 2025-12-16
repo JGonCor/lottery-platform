@@ -1,0 +1,43 @@
+{
+  "short_name": "Nexus Lottery",
+  "name": "Nexus Lottery - Plataforma BSC",
+  "description": "Plataforma de lotería descentralizada en Binance Smart Chain",
+  "icons": [
+    {
+      "src": "favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "theme_color": "#00ff88",
+  "background_color": "#1a1a2e",
+  "orientation": "any",
+  "categories": ["finance", "games"],
+  "lang": "es",
+  "dir": "ltr",
+  "scope": "/",
+  "prefer_related_applications": false,
+  "shortcuts": [
+    {
+      "name": "Comprar Tickets",
+      "short_name": "Comprar",
+      "description": "Comprar tickets de lotería",
+      "url": "/",
+      "icons": [{ "src": "favicon.ico", "sizes": "64x64" }]
+    },
+    {
+      "name": "Ver Ganadores",
+      "short_name": "Ganadores",
+      "description": "Ver ganadores anteriores",
+      "url": "/winners",
+      "icons": [{ "src": "favicon.ico", "sizes": "64x64" }]
+    }
+  ],
+  "screenshots": [],
+  "edge_side_panel": {
+    "preferred_width": 400
+  }
+}

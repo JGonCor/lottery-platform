@@ -1,0 +1,55 @@
+specVersion: 0.0.5
+schema:
+  file: ./schema.graphql
+dataSources:
+  - kind: ethereum
+    name: NexusLottery
+    # ======================================
+    # NETWORK CONFIGURATION
+    # Change 'bsc' to 'chapel' for testnet
+    # ======================================
+    network: bsc
+    source:
+      # ======================================
+      # CONTRACT ADDRESS - REPLACE THIS!
+      # Set your deployed contract address here
+      # ======================================
+      address: "0x0000000000000000000000000000000000000000"
+      abi: NexusLottery
+      # ======================================
+      # START BLOCK - REPLACE THIS!
+      # Set to the block where contract was deployed
+      # This speeds up initial sync significantly
+      # ======================================
+      startBlock: 0
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - Lottery
+        - Ticket
+        - User
+        - Protocol
+      abis:
+        - name: NexusLottery
+          file: ./abis/NexusLottery.json
+      eventHandlers:
+        # Lottery lifecycle events
+        - event: LotteryOpen(indexed uint256,indexed uint256,indexed uint256,uint256,uint256,uint256)
+          handler: handleLotteryOpen
+        - event: LotteryClose(indexed uint256,uint256)
+          handler: handleLotteryClose
+        - event: LotteryNumberDrawn(indexed uint256,uint256,uint256)
+          handler: handleLotteryNumberDrawn
+        
+        # Ticket events
+        - event: TicketsPurchase(indexed address,indexed uint256,uint256)
+          handler: handleTicketsPurchase
+        - event: TicketsClaim(indexed address,uint256,indexed uint256,uint256)
+          handler: handleTicketsClaim
+        
+        # Injection event
+        - event: LotteryInjection(indexed uint256,indexed uint256)
+          handler: handleLotteryInjection
+      file: ./src/mapping.ts

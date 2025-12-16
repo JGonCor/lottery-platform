@@ -1,0 +1,136 @@
+# NexusLottery Subgraph Schema
+# This schema defines the entities indexed from the NexusLottery smart contract
+
+"""
+Lottery entity representing a single lottery round
+"""
+type Lottery @entity {
+  "Lottery ID (matches contract currentLotteryId)"
+  id: ID!
+  
+  "Status: 0=Pending, 1=Open, 2=Close, 3=Claimable"
+  status: Int!
+  
+  "Lottery start timestamp"
+  startTime: BigInt!
+  
+  "Lottery end timestamp"
+  endTime: BigInt!
+  
+  "Price per ticket in USDT (18 decimals)"
+  priceTicketInUsdt: BigInt!
+  
+  "Discount divisor for bulk purchases"
+  discountDivisor: BigInt!
+  
+  "Rewards breakdown per bracket [0-5]"
+  rewardsBreakdown: [BigInt!]!
+  
+  "Treasury fee in basis points"
+  treasuryFee: BigInt!
+  
+  "Total USDT collected"
+  amountCollectedInUsdt: BigInt!
+  
+  "Winning number (1000000-1999999)"
+  finalNumber: BigInt
+  
+  "First ticket ID for this lottery"
+  firstTicketId: BigInt!
+  
+  "First ticket ID of next lottery (used to calculate total tickets)"
+  firstTicketIdNextLottery: BigInt!
+  
+  "Winners count per bracket [0-5]"
+  countWinnersPerBracket: [BigInt!]!
+  
+  "USDT prize per bracket [0-5]"
+  usdtPerBracket: [BigInt!]!
+  
+  "All tickets for this lottery"
+  tickets: [Ticket!]! @derivedFrom(field: "lottery")
+  
+  "Block number when lottery was created"
+  createdAtBlock: BigInt!
+  
+  "Timestamp when lottery was created"
+  createdAtTimestamp: BigInt!
+}
+
+"""
+Ticket entity representing a purchased ticket
+"""
+type Ticket @entity {
+  "Unique ticket ID from contract"
+  id: ID!
+  
+  "Ticket number (1000000-1999999 format)"
+  number: BigInt!
+  
+  "Owner of the ticket"
+  owner: User!
+  
+  "Lottery this ticket belongs to"
+  lottery: Lottery!
+  
+  "Whether the ticket has been claimed"
+  claimed: Boolean!
+  
+  "Block number when ticket was purchased"
+  purchasedAtBlock: BigInt!
+  
+  "Timestamp when ticket was purchased"
+  purchasedAtTimestamp: BigInt!
+  
+  "Block number when ticket was claimed (if claimed)"
+  claimedAtBlock: BigInt
+  
+  "Timestamp when ticket was claimed (if claimed)"
+  claimedAtTimestamp: BigInt
+}
+
+"""
+User entity representing a lottery participant
+"""
+type User @entity {
+  "User wallet address (lowercase)"
+  id: ID!
+  
+  "Total tickets purchased across all lotteries"
+  totalTickets: BigInt!
+  
+  "Total USDT won by this user"
+  totalWon: BigInt!
+  
+  "Total USDT spent on tickets"
+  totalSpent: BigInt!
+  
+  "All tickets owned by this user"
+  tickets: [Ticket!]! @derivedFrom(field: "owner")
+  
+  "Number of lotteries participated in"
+  lotteriesParticipated: BigInt!
+}
+
+"""
+Protocol-level statistics
+"""
+type Protocol @entity {
+  "Singleton ID = '1'"
+  id: ID!
+  
+  "Total lotteries created"
+  totalLotteries: BigInt!
+  
+  "Total tickets sold across all lotteries"
+  totalTicketsSold: BigInt!
+  
+  "Total USDT collected across all lotteries"
+  totalUsdtCollected: BigInt!
+  
+  "Total USDT distributed to winners"
+  totalUsdtDistributed: BigInt!
+  
+  "Total unique users"
+  totalUsers: BigInt!
+}

@@ -1,0 +1,22 @@
+{
+    "name": "nexus-lottery-subgraph",
+    "version": "1.0.0",
+    "description": "Subgraph for NexusLottery on BSC",
+    "license": "MIT",
+    "scripts": {
+        "codegen": "graph codegen",
+        "build": "graph build",
+        "deploy": "graph deploy --studio nexus-lottery",
+        "deploy:testnet": "graph deploy --studio nexus-lottery-testnet",
+        "create-local": "graph create --node http://localhost:8020/ nexus-lottery",
+        "remove-local": "graph remove --node http://localhost:8020/ nexus-lottery",
+        "deploy-local": "graph deploy --node http://localhost:8020/ --ipfs http://localhost:5001 nexus-lottery"
+    },
+    "dependencies": {
+        "@graphprotocol/graph-cli": "0.68.0",
+        "@graphprotocol/graph-ts": "0.32.0"
+    },
+    "devDependencies": {
+        "typescript": "^5.0.0"
+    }
+}

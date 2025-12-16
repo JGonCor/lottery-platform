@@ -1,0 +1,17 @@
+{
+    "extends": "@graphprotocol/graph-ts/tsconfig",
+    "compilerOptions": {
+        "outDir": "build/",
+        "rootDir": "src/",
+        "strict": true,
+        "esModuleInterop": true,
+        "skipLibCheck": true,
+        "forceConsistentCasingInFileNames": true
+    },
+    "include": [
+        "src/**/*.ts"
+    ],
+    "exclude": [
+        "node_modules"
+    ]
+}
