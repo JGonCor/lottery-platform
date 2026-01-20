@@ -1,0 +1,40 @@
+specVersion: 0.0.5
+schema:
+  file: schema.graphql
+dataSources:
+  - kind: ethereum
+    name: NexusLottery
+    network: bsc
+    source:
+      address: "0xc3D5D5076e7f8C10aE5d7D155695777E304AFC3C"
+      abi: NexusLottery
+      startBlock: 72496051
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - Lottery
+        - Ticket
+        - User
+        - Protocol
+      abis:
+        - name: NexusLottery
+          file: NexusLottery\NexusLottery.json
+      eventHandlers:
+        - event: LotteryOpen(indexed uint256,uint256,uint256,uint256,uint256,uint256)
+          handler: handleLotteryOpen
+        - event: LotteryClose(indexed uint256,uint256)
+          handler: handleLotteryClose
+        - event: LotteryNumberDrawn(indexed uint256,uint256,uint256)
+          handler: handleLotteryNumberDrawn
+        - event: TicketsPurchase(indexed address,indexed uint256,uint256,uint256)
+          handler: handleTicketsPurchase
+        - event: TicketsClaim(indexed address,uint256,indexed uint256,uint256)
+          handler: handleTicketsClaim
+        - event: LotteryInjection(indexed uint256,uint256)
+          handler: handleLotteryInjection
+      callHandlers:
+        - function: claimTickets(uint256,uint256[],uint32[])
+          handler: handleClaimTicketsCall
+      file: NexusLottery\NexusLottery.wasm
